@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Penjadwalan Kelompok | PlanSync</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .modal-active { overflow: hidden; }
+        .hidden-feature { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-100">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="bg-indigo-600 p-2 rounded-xl text-white shadow-lg shadow-indigo-200">
+                    <i class="fas fa-calendar-check text-xl"></i>
+                </div>
+                <span class="text-2xl font-extrabold tracking-tighter">Plan<span class="text-indigo-600">Sync</span></span>
+            </div>
+            <div class="hidden md:flex gap-10 font-bold text-slate-500 text-sm uppercase tracking-wider">
+                <a href="#home" class="hover:text-indigo-600 transition">Beranda</a>
+                <a href="#fitur" class="hover:text-indigo-600 transition">Fitur</a>
+                <a href="#kontak" class="hover:text-indigo-600 transition">Kontak</a>
+            </div>
+            <button onclick="openRegisterModal()" class="active:scale-95 bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-full font-bold transition shadow-xl shadow-indigo-100 text-sm">
+                Coba Sekarang
+            </button>
+        </div>
+    </nav>
+
+    <section id="home" class="container mx-auto px-6 py-16 md:py-28">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8 animate-fade-in">
+                <span class="bg-indigo-100 text-indigo-700 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest">🚀 Project Kelompok Web Pro</span>
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-[1.1] tracking-tight">
+                    Kelola Waktu <br> <span class="text-indigo-600">Lebih Pintar.</span>
+                </h1>
+                <p class="text-slate-500 text-lg md:text-xl leading-relaxed max-w-md">
+                    Berhenti berdebat soal waktu rapat. PlanSync membantu tim mahasiswa sinkronisasi jadwal secara otomatis.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="openRegisterModal()" class="active:scale-95 bg-indigo-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-indigo-700 transition shadow-2xl shadow-indigo-200 flex items-center justify-center gap-2">
+                        Daftar Gratis <i class="fas fa-rocket text-sm"></i>
+                    </button>
+                    <a href="#fitur" class="bg-white border-2 border-slate-200 px-8 py-4 rounded-2xl font-bold hover:border-indigo-600 hover:text-indigo-600 transition text-center">Pelajari Fitur</a>
+                </div>
+            </div>
+            <div class="relative group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-[2.5rem] blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
+                <div class="relative bg-white p-3 rounded-[2.5rem] shadow-2xl border border-slate-100">
+                    <img src="https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg?auto=compress&cs=tinysrgb&w=800" class="rounded-[2rem] w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAGIAN BARU: FITUR BUAT JADWAL (Hanya muncul setelah "Daftar") -->
+    <section id="buatJadwalSection" class="hidden container mx-auto px-6 py-16 bg-white rounded-[3rem] shadow-xl border border-slate-100 mb-20 scroll-mt-24">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-extrabold mb-8 text-center text-indigo-600 italic">Selamat Datang! Silakan Buat Jadwal Anda</h2>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="space-y-4">
+                    <input type="text" id="namaAgenda" placeholder="Nama Kegiatan (Cth: Kerja Kelompok)" class="w-full p-4 bg-slate-50 rounded-xl border outline-none focus:border-indigo-600 transition">
+                    <input type="date" id="tglAgenda" class="w-full p-4 bg-slate-50 rounded-xl border outline-none focus:border-indigo-600 transition">
+                    <button onclick="simpanJadwal()" class="w-full bg-indigo-600 text-white font-bold py-4 rounded-xl hover:bg-indigo-700 transition">Tambahkan ke Jadwal</button>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-2xl border border-dashed border-slate-300">
+                    <h4 class="font-bold mb-4 text-slate-700">Preview Jadwal:</h4>
+                    <ul id="listJadwal" class="space-y-3">
+                        <li class="text-slate-400 text-sm italic text-center py-10">Belum ada jadwal ditambahkan.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fitur" class="bg-white py-24 scroll-mt-20">
+        <div class="container mx-auto px-6 text-center mb-16">
+            <h2 class="text-4xl font-extrabold mb-4">Fitur Terintegrasi</h2>
+            <p class="text-slate-500">Klik setiap fitur untuk melihat cara kerjanya.</p>
+        </div>
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <button onclick="openModal('cepat')" class="text-left bg-slate-50 p-8 rounded-[2rem] hover:bg-white hover:shadow-2xl hover:-translate-y-2 transition-all border border-transparent hover:border-slate-100 group">
+                <div class="bg-white w-14 h-14 rounded-2xl flex items-center justify-center shadow-md mb-6 group-hover:bg-indigo-600 group-hover:text-white transition">
+                    <i class="fas fa-bolt text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Sync Cepat</h3>
+                <p class="text-slate-500 text-sm">Sinkronisasi jadwal real-time antar perangkat anggota...</p>
+            </button>
+            <button onclick="openModal('aman')" class="text-left bg-slate-50 p-8 rounded-[2rem] hover:bg-white hover:shadow-2xl hover:-translate-y-2 transition-all border border-transparent hover:border-slate-100 group">
+                <div class="bg-white w-14 h-14 rounded-2xl flex items-center justify-center shadow-md mb-6 group-hover:bg-indigo-600 group-hover:text-white transition">
+                    <i class="fas fa-shield-alt text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Sangat Aman</h3>
+                <p class="text-slate-500 text-sm">Keamanan data tim terjamin dengan enkripsi end-to-end...</p>
+            </button>
+            <button onclick="openModal('kolaborasi')" class="text-left bg-slate-50 p-8 rounded-[2rem] hover:bg-white hover:shadow-2xl hover:-translate-y-2 transition-all border border-transparent hover:border-slate-100 group">
+                <div class="bg-white w-14 h-14 rounded-2xl flex items-center justify-center shadow-md mb-6 group-hover:bg-indigo-600 group-hover:text-white transition">
+                    <i class="fas fa-users text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Kolaborasi</h3>
+                <p class="text-slate-500 text-sm">Fitur voting jadwal dan pembagian tugas otomatis...</p>
+            </button>
+            <button onclick="openModal('responsive')" class="text-left bg-slate-50 p-8 rounded-[2rem] hover:bg-white hover:shadow-2xl hover:-translate-y-2 transition-all border border-transparent hover:border-slate-100 group">
+                <div class="bg-white w-14 h-14 rounded-2xl flex items-center justify-center shadow-md mb-6 group-hover:bg-indigo-600 group-hover:text-white transition">
+                    <i class="fas fa-mobile-alt text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Responsive</h3>
+                <p class="text-slate-500 text-sm">Tetap produktif baik di laptop maupun di HP Anda...</p>
+            </button>
+        </div>
+    </section>
+
+    <section id="kontak" class="py-24 bg-slate-900 overflow-hidden relative">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto bg-white rounded-[3rem] overflow-hidden shadow-2xl flex flex-col md:flex-row">
+                <div class="p-10 md:p-16 bg-indigo-600 text-white md:w-2/5">
+                    <h2 class="text-3xl font-bold mb-6">Hubungi Kami</h2>
+                    <p class="opacity-80 mb-8">Punya ide atau masukan untuk project ini?</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4"><i class="fas fa-envelope"></i> admin@plansync.com</div>
+                        <div class="flex items-center gap-4"><i class="fas fa-phone"></i> +62 812 3456 789</div>
+                    </div>
+                </div>
+                <div class="p-10 md:p-16 flex-1">
+                    <form onsubmit="event.preventDefault(); alert('Pesan Anda telah terkirim!'); this.reset();" class="space-y-4">
+                        <input type="text" placeholder="Nama Anda" class="w-full p-4 bg-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 transition" required>
+                        <textarea placeholder="Pesan Anda..." rows="4" class="w-full p-4 bg-slate-100 rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 transition" required></textarea>
+                        <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-4 rounded-xl hover:bg-indigo-700 active:scale-95 transition">Kirim Pesan Sekarang</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white py-12 border-t border-slate-100">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center gap-6 mb-8 text-2xl text-slate-400">
+                <a href="#" class="hover:text-indigo-600 transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-indigo-600 transition"><i class="fab fa-github"></i></a>
+            </div>
+            <p class="text-slate-500 font-medium">© 2026 Tim Project Penjadwalan. PlanSync by WebPro Team.</p>
+        </div>
+    </footer>
+
+    <div id="registerModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeRegisterModal()"></div>
+        <div class="relative bg-white w-full max-w-md rounded-[2.5rem] shadow-2xl p-10">
+            <h3 class="text-3xl font-extrabold mb-2">Mulai Sekarang</h3>
+            <p class="text-slate-500 mb-8 text-sm font-medium uppercase tracking-widest">Daftar Akun PlanSync</p>
+            <div class="space-y-4">
+                <input type="email" id="emailInput" placeholder="Email Kampus" class="w-full p-4 bg-slate-50 rounded-xl border border-slate-100 outline-none focus:border-indigo-600 transition">
+                <input type="password" placeholder="Password" class="w-full p-4 bg-slate-50 rounded-xl border border-slate-100 outline-none focus:border-indigo-600 transition">
+                <!-- LOGIKA: Jalankan fungsi masukFitur() saat diklik -->
+                <button onclick="masukFitur()" class="w-full bg-indigo-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-indigo-100 hover:bg-indigo-700 transition">Buat Akun</button>
+            </div>
+            <button onclick="closeRegisterModal()" class="mt-4 w-full text-slate-400 text-sm font-bold">Batalkan</button>
+        </div>
+    </div>
+
+    <div id="infoModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="relative bg-white w-full max-w-lg rounded-[2.5rem] shadow-2xl p-10">
+            <div id="modalIcon" class="w-20 h-20 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-8 shadow-inner">
+                <i class="fas fa-info-circle text-3xl"></i>
+            </div>
+            <h3 id="modalTitle" class="text-3xl font-extrabold text-slate-900 mb-4 tracking-tight">Detail Fitur</h3>
+            <p id="modalDescription" class="text-slate-500 leading-relaxed text-lg mb-10">Penjelasan mendalam mengenai fitur penjadwalan kelompok kami.</p>
+            <button onclick="closeModal()" class="w-full bg-slate-900 text-white font-bold py-4 rounded-2xl hover:bg-slate-800 transition shadow-lg shadow-slate-200">Dimengerti</button>
+        </div>
+    </div>
+
+    <script>
+        const modalData = {
+            'cepat': { title: 'Sinkronisasi Cepat', icon: 'fa-bolt', desc: 'Sistem cloud kami memungkinkan setiap perubahan jadwal ter-update secara otomatis ke seluruh tim dalam waktu kurang dari 1 detik.' },
+            'aman': { title: 'Privasi Terjamin', icon: 'fa-shield-alt', desc: 'Menggunakan enkripsi SSL 256-bit untuk memastikan data tugas dan jadwal tim Anda tidak akan bocor ke pihak ketiga.' },
+            'kolaborasi': { title: 'Sistem Voting', icon: 'fa-users', desc: 'Fitur unik dimana anggota tim bisa melakukan voting untuk memilih jam pertemuan terbaik berdasarkan ketersediaan masing-masing.' },
+            'responsive': { title: 'Akses Mobile', icon: 'fa-mobile-alt', desc: 'Desain responsif yang sangat ringan. Mudah diakses melalui aplikasi mobile maupun browser HP saat Anda sedang di jalan.' }
+        };
+
+        function openModal(key) {
+            const data = modalData[key];
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalDescription').innerText = data.desc;
+            document.getElementById('modalIcon').innerHTML = `<i class="fas ${data.icon} text-3xl"></i>`;
+            document.getElementById('infoModal').classList.remove('hidden');
+            document.body.classList.add('modal-active');
+        }
+        function closeModal() {
+            document.getElementById('infoModal').classList.add('hidden');
+            document.body.classList.remove('modal-active');
+        }
+        function openRegisterModal() {
+            document.getElementById('registerModal').classList.remove('hidden');
+            document.body.classList.add('modal-active');
+        }
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.add('hidden');
+            document.body.classList.remove('modal-active');
+        }
+
+        // FUNGSI BARU: Masuk ke fitur setelah isi email
+        function masukFitur() {
+            const email = document.getElementById('emailInput').value;
+            if(email === "") {
+                alert("Tolong isi email dulu ya!");
+                return;
+            }
+            
+            // 1. Tutup Modal
+            closeRegisterModal();
+            
+            // 2. Munculkan Section Jadwal
+            const fiturSection = document.getElementById('buatJadwalSection');
+            fiturSection.classList.remove('hidden');
+            
+            // 3. Scroll ke Fitur Tersebut
+            fiturSection.scrollIntoView({ behavior: 'smooth' });
+            
+            alert("Pendaftaran Berhasil! Sekarang kamu bisa coba buat jadwal di bawah.");
+        }
+
+        function simpanJadwal() {
+            const nama = document.getElementById('namaAgenda').value;
+            const tgl = document.getElementById('tglAgenda').value;
+            const list = document.getElementById('listJadwal');
+
+            if(nama && tgl) {
+                if(list.innerText.includes("Belum ada")) list.innerHTML = "";
+                list.innerHTML += `<li class="bg-white p-3 rounded-xl shadow-sm border border-slate-100 flex justify-between">
+                    <b>${nama}</b> <span class="text-indigo-600">${tgl}</span>
+                </li>`;
+                document.getElementById('namaAgenda').value = "";
+                document.getElementById('tglAgenda').value = "";
+            } else {
+                alert("Isi nama dan tanggalnya dulu!");
+            }
+        }
+    </script>
+</body>
+</html>
